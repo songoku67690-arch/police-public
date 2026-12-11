@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Station Portal</title>
+<style>
+:root{--navy:#14284b;--navy2:#1d3a6b;--accent:#3b82c4;--bg:#eef1f6;--card:#fff;--ink:#17202e;--mute:#5d6b82;--line:#d9dfe9;--bad:#b4232c;--ok:#1d7a4a;--warn:#a86a00;--side:#14284b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1626;--card:#16233a;--ink:#e6ecf7;--mute:#9aa9c2;--line:#2a3b5a;--side:#0a1220;--accent:#6aa8e6;--bad:#ff7b84;--ok:#5fd08f;--warn:#e8b04a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1626;--card:#16233a;--ink:#e6ecf7;--mute:#9aa9c2;--line:#2a3b5a;--side:#0a1220;--accent:#6aa8e6;--bad:#ff7b84;--ok:#5fd08f;--warn:#e8b04a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:6px}
+button.p{background:var(--navy2);color:#fff;border-color:var(--navy2)}button.d{color:var(--bad)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 3px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.login{max-width:760px;margin:6vh auto;padding:16px}.login h1{margin:0 0 4px;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--line);color:var(--mute)}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:100vh}@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.side{background:var(--side);color:#fff;padding:14px;position:sticky;top:0;align-self:start;height:100vh}@media(max-width:760px){.side{height:auto;position:static;display:flex;flex-wrap:wrap;gap:6px}.side .who{width:100%}}
+.side button{display:block;width:100%;text-align:left;background:transparent;color:#cfd9ee;border:0;margin:2px 0}.side button.on{background:var(--navy2);color:#fff}
+.side .who{font-size:12px;color:#9fb2d6;margin-bottom:12px}
+main{padding:18px;min-width:0}h2{margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.kpi b{font-size:26px;display:block}.kpi span{color:var(--mute);font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:600;font-size:13px}
+tr.row:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);cursor:pointer}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.bar i{display:block;height:14px;background:var(--accent);border-radius:3px}.bar span:first-child{width:130px;flex:none}
+.sos{background:var(--navy);color:#fff;border-radius:8px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sos a{background:#c62828;color:#fff;font-size:22px;font-weight:700;padding:6px 18px;border-radius:6px;text-decoration:none}
+.err{color:var(--bad)}.ok{color:var(--ok)}.note{background:color-mix(in srgb,var(--warn) 14%,transparent);border-left:3px solid var(--warn);padding:8px 10px;border-radius:4px;font-size:13px}
+.top{background:var(--navy);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.top button{background:transparent;color:#fff;border-color:#5b73a0}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.tabs button.on{background:var(--navy2);color:#fff}
+.cz{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,#e8f1fb,#f7f9fc)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cz{background:linear-gradient(160deg,#10223c,#0e1626)}}:root[data-theme="dark"] .cz{background:linear-gradient(160deg,#10223c,#0e1626)}.cz .card{width:100%;max-width:400px}.cz h1{font-size:24px;margin:0 0 4px}
+.of{min-height:100vh;display:grid;place-items:center;padding:16px;background:#0a1220;color:#e6ecf7}.of .box{width:100%;max-width:380px;border:1px solid #2a3b5a;border-radius:6px;padding:22px;background:#101c31}.of h1{font-size:18px;margin:0 0 14px;letter-spacing:.3px}.of input{background:#0a1220;border-color:#2a3b5a;color:#e6ecf7}.of label{color:#9aa9c2}.of .err{color:#ff7b84}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:9px 16px;border-radius:6px;z-index:9}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div>
+<script>
+/* ===== In-page "backend": mock DB + RBAC enforced on every call (demo only, mock data) ===== */
+const ST={1:{n:'Adyar PS',d:1},2:{n:'T Nagar PS',d:1},3:{n:'RS Puram PS',d:2}},DIST={1:'Chennai',2:'Coimbatore'};
+const Pm={STATE_ADMIN:['C:r','R:r','U:m','A:r','AT:r'],DISTRICT_ADMIN:['C:r','C:t','R:r','AT:r'],
+SHO:['C:r','C:w','C:t','F:r','CR:r','CR:w','AT:r','AT:w','FN:r','R:r'],CONSTABLE:['C:r'],FIN:['FN:r','FN:w','SAL:r','R:r'],SUPER:['*']};
+const SCOPE={STATE_ADMIN:'state',DISTRICT_ADMIN:'district',SHO:'station',CONSTABLE:'station',FIN:'station',SUPER:'global'};
+const USERS=[{id:'u1',name:'Meera Iyer',role:'STATE_ADMIN',title:'State Administrator',st:null,dist:null},
+{id:'u2',name:'R. Kannan',role:'DISTRICT_ADMIN',title:'District Administrator – Chennai',dist:1},
+{id:'u3',name:'Insp. S. Rajan',role:'SHO',title:'SHO – Adyar PS',st:1,dist:1},
+{id:'u4',name:'Const. P. Devi',role:'CONSTABLE',title:'Constable – Adyar PS',st:1,dist:1},
+{id:'u5',name:'A. Fernando',role:'FIN',title:'Financial Admin – Adyar PS',st:1,dist:1},
+{id:'c1',name:'Anita Kumar',role:'CITIZEN',title:'Citizen',phone:'98•••••210'},{id:'c2',name:'Vikram Shah',role:'CITIZEN',title:'Citizen',phone:'97•••••554'}];
+const STATUS=['Submitted','Under Review','Acknowledged','Registered','Assigned','Investigation in Progress','Action Taken','Resolved','Closed'];
+let DB={seq:1005,audit:[],
+C:[{ref:'PSA-1001',owner:'c1',cat:'Theft',st:1,type:'General complaint',status:'Investigation in Progress',pri:'High',loc:'Besant Nagar beach road',desc:'Two-wheeler stolen overnight.',notes:['CCTV requested from shop (internal)'],pub:['Complaint received','Assigned to a Sub-Inspector']},
+{ref:'PSA-1002',owner:'c2',cat:'Cybercrime',st:1,type:'General complaint',status:'Under Review',pri:'Medium',loc:'Online',desc:'UPI fraud of ₹4,500.',notes:[],pub:['Complaint received']},
+{ref:'PSA-1003',owner:'c1',cat:'Lost property',st:2,type:'Petition',status:'Resolved',pri:'Low',loc:'T Nagar bus stand',desc:'Wallet lost.',notes:[],pub:['Complaint received','Item recovered – please collect']},
+{ref:'PSA-1004',owner:'c2',cat:'Harassment',st:3,type:'FIR',status:'Registered',pri:'High',loc:'RS Puram market',desc:'Repeated harassment.',notes:['Witness list sealed (internal)'],pub:['FIR registered']}],
+CR:[{uid:'CR-9001',name:'K. Mohan',alias:'Mohan @ Bullet',st:1,status:'Pending trial',case:'PSA-1001'},{uid:'CR-9002',name:'D. Selvam',alias:'—',st:1,status:'Alleged',case:'—'},{uid:'CR-9003',name:'T. Arun',alias:'—',st:3,status:'Convicted',case:'PSA-1004'}],
+EMP:[{id:'E01',name:'S. Rajan',des:'Inspector (SHO)',st:1,att:'Present',sal:78000},{id:'E02',name:'M. Lakshmi',des:'Sub-Inspector',st:1,att:'On Duty',sal:56000},{id:'E03',name:'P. Devi',des:'Constable',st:1,att:'Present',sal:34000},{id:'E04',name:'V. Hari',des:'Head Constable',st:1,att:'Leave',sal:42000},{id:'E05',name:'N. Babu',des:'Inspector (SHO)',st:2,att:'Present',sal:78000},{id:'E06',name:'G. Priya',des:'Constable',st:3,att:'Absent',sal:34000}],
+EXP:[{st:1,cat:'Fuel',amt:42000,s:'Approved'},{st:1,cat:'Electricity',amt:18500,s:'Approved'},{st:1,cat:'Equipment',amt:61000,s:'Pending'},{st:2,cat:'Fuel',amt:39000,s:'Approved'},{st:3,cat:'Vehicle maintenance',amt:27000,s:'Approved'}],
+BUD:{1:300000,2:280000,3:260000}};
+let me=null;
+const CRED={'state@station.demo':0,'district@station.demo':1,'sho@station.demo':2,'constable@station.demo':3,'finance@station.demo':4,'anita@mail.demo':5,'vikram@mail.demo':6},PW={},LOCK={};Object.keys(CRED).forEach(k=>PW[k]='demo123');
+const sc=s=>({st:s,dist:ST[s].d,state:1});
+function can(u,p,r){const g=Pm[u.role]||[];if(!(g.includes('*')||g.includes(p)))return false;if(!r)return true;const s=SCOPE[u.role];
+ return s==='global'||s==='state'||(s==='district'&&u.dist===r.dist)||(s==='station'&&u.st===r.st)}
+function audit(a,d){DB.audit.unshift({t:new Date().toLocaleTimeString(),u:me?me.name:'anon',a,d})}
+function need(p,sid){if(!me||!can(me,p,sid?sc(sid):null)){audit('ACCESS_DENIED',p+(sid&&ST[sid]?' @'+ST[sid].n:''));throw new Error('403 Forbidden – access not permitted. Please sign in with an authorised account.')}}
+const api={
+ complaints(){return DB.C.filter(c=>can(me,'C:r',sc(c.st)))},
+ complaint(ref){const c=DB.C.find(x=>x.ref===ref);if(!c)throw new Error('404');need('C:r',c.st);audit('VIEW_COMPLAINT',ref);return c},
+ setStatus(ref,s){const c=api.complaint(ref);need('C:w',c.st);c.status=s;c.pub.push('Status: '+s);audit('STATUS',ref+' → '+s)},
+ note(ref,t,pub){const c=api.complaint(ref);need('C:w',c.st);(pub?c.pub:c.notes).push(t);audit(pub?'PUBLIC_UPDATE':'INTERNAL_NOTE',ref)},
+ fir(ref){const c=api.complaint(ref);need('F:r',c.st);c.type='FIR';c.status='Registered';c.pub.push('FIR registered');audit('FIR_REGISTERED',ref)},
+ transfer(ref,to){const c=api.complaint(ref);need('C:t',c.st);need('C:t',to);if(!can(me,'C:t',sc(c.st)))throw new Error('403');c.pub.push('Transferred to '+ST[to].n);audit('TRANSFER',ref+' '+ST[c.st].n+' → '+ST[to].n);c.st=to},
+ crim(){need('CR:r');return DB.CR.filter(r=>can(me,'CR:r',sc(r.st)))},
+ emp(){need('AT:r');return DB.EMP.filter(e=>can(me,'AT:r',sc(e.st)))},
+ mark(id,s){const e=DB.EMP.find(x=>x.id===id);need('AT:w',e.st);e.att=s;audit('ATTENDANCE',e.name+' = '+s)},
+ exp(){need('FN:r');return DB.EXP.filter(e=>can(me,'FN:r',sc(e.st)))},
+ sal(){need('SAL:r');return DB.EMP.filter(e=>can(me,'SAL:r',sc(e.st)))},
+ auditLog(){need('A:r');return DB.audit},
+ // citizen API: ownership enforced here, never trusted from client
+ mine(){return DB.C.filter(c=>c.owner===me.id)},
+ file(f){const dup=DB.C.find(c=>c.owner===me.id&&c.cat===f.cat&&c.st===f.st&&c.status!=='Closed');
+  const ref='PSA-'+(++DB.seq);DB.C.push({ref,owner:me.id,cat:f.cat,st:f.st,type:'General complaint',status:'Submitted',pri:'Medium',loc:f.loc,desc:f.desc,notes:dup?['Possible duplicate of '+dup.ref]:[],pub:['Complaint received']});audit('CITIZEN_FILED',ref);return ref},
+ track(ref,otp){if(otp!=='654321'){audit('TRACK_BAD_OTP',ref);throw new Error('Verification code is incorrect.')}
+  const c=DB.C.find(x=>x.ref===ref&&x.owner===me.id);if(!c){audit('TRACK_DENIED',ref);throw new Error('No complaint with that reference was found on your account.')}
+  return{ref:c.ref,cat:c.cat,type:c.type,status:c.status,pub:c.pub}}};
+/* ===== UI ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+let V={view:'dash',sel:null,lang:'en',msg:'',track:null};
+const T={en:{h:'Report a crime or problem online',em:'In an emergency call 112 now. Online complaints are not a substitute for emergency services.',nc:'New complaint',my:'My complaints',tr:'Track complaint'},
+hi:{h:'ऑनलाइन शिकायत दर्ज करें',em:'आपात स्थिति में तुरंत 112 पर कॉल करें। ऑनलाइन शिकायत आपातकालीन सेवा का विकल्प नहीं है।',nc:'नई शिकायत',my:'मेरी शिकायतें',tr:'शिकायत ट्रैक करें'},
+ta:{h:'இணையத்தில் புகார் அளிக்கவும்',em:'அவசரநிலையில் உடனே 112 ஐ அழைக்கவும். ஆன்லைன் புகார் அவசர சேவைக்கு மாற்றல்ல.',nc:'புதிய புகார்',my:'எனது புகார்கள்',tr:'புகாரைக் கண்காணிக்க'}};
+function toast(m){const t=$('#toast');t.innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(()=>t.innerHTML='',2800)}
+function run(fn,ok){try{fn();if(ok)toast(ok)}catch(e){toast(e.message)}render()}
+function go(v){V.view=v;V.sel=null;V.msg='';V.track=null;render()}
+function login(i){const u=USERS[i],pw=$('#pw').value,code=$('#otp')?$('#otp').value:'';
+ if(pw!=='demo123'){V.msg='Wrong password.';return render()}
+ if(u.role!=='CITIZEN'&&code!=='123456'){me=null;DB.audit.unshift({t:new Date().toLocaleTimeString(),u:u.name,a:'LOGIN_FAILED_2FA',d:''});V.msg='Invalid two-factor code.';return render()}
+ me=u;V={view:u.role==='CITIZEN'?'mine':'dash',sel:null,lang:V.lang,msg:'',track:null};audit('LOGIN','');render()}
+function logout(){audit('LOGOUT','');me=null;V.msg='';if(location.hash!=='#officer')FORCE=false;render()}
+function theme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'}
+let pick=0;
+function loginView(){return`<div class="login"><h1>🛡️ Police Station App</h1><p style="color:var(--mute);margin-top:0">DEMO ONLY — uses mock data and browser-side permissions. Do not enter real complaints or sensitive police information. Production use requires a secured backend.</p>
+<div class="grid2"><div class="card"><b>Sign in as</b>
+<label>Account</label><select id="who" onchange="pick=this.value;render()">${USERS.map((u,i)=>`<option value="${i}" ${i==pick?'selected':''}>${esc(u.title)} – ${esc(u.name)}</option>`).join('')}</select>
+<label>Password</label><input id="pw" type="password" value="demo123" autocomplete="off">
+${USERS[pick].role!=='CITIZEN'?'<label>Two-factor code (police accounts)</label><input id="otp" value="123456" inputmode="numeric" maxlength="6">':''}
+<p class="err">${esc(V.msg)}</p><button class="p" onclick="login(pick)">Sign in</button></div>
+<div class="card"><b>What to try</b><ul style="padding-left:18px;margin:8px 0 0;color:var(--mute);font-size:14px"><li>Constable: only complaints, no criminal records or salaries. Open the Access test to see the 403.</li><li>SHO: manage Adyar PS only. Try transferring a case.</li><li>Finance Admin: sees expenses and salaries, no complaints.</li><li>District/State admin: wider view, read-only on cases.</li><li>Citizen: file a complaint, then track it (code 654321).</li></ul>
+<p style="margin-bottom:0"><button onclick="theme()">Toggle theme</button></p></div></div></div>`}
+function policeNav(){const n=[['dash','Dashboard',1],['complaints','Complaints','C:r'],['attendance','Attendance','AT:r'],['criminal','Criminal records','CR:r'],['finance','Expenditure','FN:r'],['salary','Salaries','SAL:r'],['audit','Audit log','A:r'],['test','Access test',1]];
+ return n.filter(x=>x[2]===1||can(me,x[2])).map(x=>`<button class="${V.view===x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')}
+function scopeLabel(){return {state:'All stations in the state',district:'District: Chennai',station:ST[me.st]?.n,global:'Everything'}[SCOPE[me.role]]||'All stations'}
+function dash(){let h='<h2>Dashboard</h2><div class="note" style="margin-bottom:12px">Showing: '+esc(scopeLabel())+'. Widgets appear only for permissions you hold.</div>';
+ if(can(me,'C:r')){const c=api.complaints(),n=s=>c.filter(x=>x.status===s).length;
+  h+=`<div class="kpis"><div class="card kpi"><b>${c.length}</b><span>Total complaints</span></div><div class="card kpi"><b>${n('Submitted')+n('Under Review')}</b><span>New / pending</span></div><div class="card kpi"><b>${n('Investigation in Progress')}</b><span>Under investigation</span></div><div class="card kpi"><b>${n('Resolved')+n('Closed')}</b><span>Resolved</span></div></div>`;
+  const mx=Math.max(1,...STATUS.map(n));h+='<div class="grid2"><div class="card"><b>Complaints by status</b>'+STATUS.map(s=>`<div class="bar"><span>${s}</span><i style="width:${n(s)/mx*100}%;min-width:2px"></i><span>${n(s)}</span></div>`).join('')+'</div>';
+  const sts=[...new Set(c.map(x=>x.st))];h+='<div class="card"><b>Station comparison</b>'+sts.map(s=>{const k=c.filter(x=>x.st===s),r=k.filter(x=>['Resolved','Closed'].includes(x.status)).length;return`<div class="bar"><span>${ST[s].n}</span><i style="width:${k.length*40}px"></i><span>${k.length} cases, ${r} resolved</span></div>`}).join('')+'</div></div>'}
+ if(can(me,'AT:r')){const e=api.emp(),p=e.filter(x=>['Present','On Duty'].includes(x.att)).length;h+=`<div class="kpis" style="margin-top:14px"><div class="card kpi"><b>${e.length}</b><span>Employees</span></div><div class="card kpi"><b>${p}</b><span>Present today</span></div><div class="card kpi"><b>${e.filter(x=>x.att==='On Duty').length}</b><span>On duty</span></div></div>`}
+ if(can(me,'FN:r')){const x=api.exp(),t=x.reduce((a,b)=>a+b.amt,0),b=Object.entries(DB.BUD).filter(([s])=>can(me,'FN:r',sc(+s))).reduce((a,[,v])=>a+v,0);h+=`<div class="kpis"><div class="card kpi"><b>${fmt(t)}</b><span>Expenditure</span></div><div class="card kpi"><b>${Math.round(t/b*100)}%</b><span>Budget used (${fmt(b)})</span></div></div>`}
+ return h}
+function badge(c){return`<span class="chip">${esc(c.type)}</span>`}
+function complaints(){if(V.sel){const c=api.complaint(V.sel),w=can(me,'C:w',sc(c.st)),f=can(me,'F:r',sc(c.st)),t=can(me,'C:t',sc(c.st));
+ return`<button onclick="V.sel=null;render()">← Back</button><h2 style="margin-top:12px">${c.ref} ${badge(c)}</h2><div class="grid2"><div class="card"><p><b>${esc(c.cat)}</b> · ${esc(ST[c.st].n)} · Priority ${c.pri}</p><p>${esc(c.desc)}</p><p style="color:var(--mute)">Location: ${esc(c.loc)}</p><p>Status: <b>${esc(c.status)}</b></p>
+ ${w?`<label>Update status</label><select onchange="run(()=>api.setStatus('${c.ref}',this.value),'Status updated')">${STATUS.map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select>`:'<p class="note">Read-only for your role.</p>'}
+ ${f&&c.type!=='FIR'?`<p><button class="d" onclick="if(confirm('Register this as an FIR? This is a legal action.'))run(()=>api.fir('${c.ref}'),'FIR registered')">Register as FIR</button></p>`:''}
+ ${t?`<label>Transfer to station</label><select id="tr"><option value="">Choose…</option>${Object.entries(ST).filter(([i])=>+i!==c.st).map(([i,s])=>`<option value="${i}">${s.n}</option>`).join('')}</select><p><button onclick="if($('#tr').value&&confirm('Transfer case?'))run(()=>api.transfer('${c.ref}',+$('#tr').value),'Transfer attempted – see audit log')">Transfer</button></p>`:''}</div>
+ <div class="card"><b>Public timeline (citizen can see)</b><ul>${c.pub.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><b>Internal notes (police only)</b><ul>${c.notes.map(p=>`<li>${esc(p)}</li>`).join('')||'<li style="color:var(--mute)">None</li>'}</ul>
+ ${w?`<input id="nt" placeholder="Write a note"><p><button onclick="run(()=>api.note('${c.ref}',$('#nt').value||'(empty)',false))">Add internal note</button> <button onclick="run(()=>api.note('${c.ref}',$('#nt').value||'(empty)',true))">Publish to citizen</button></p>`:''}</div></div>`}
+ const c=api.complaints();return`<h2>Complaints</h2><div class="card tw"><table><tr><th>Ref</th><th>Category</th><th>Type</th><th>Station</th><th>Status</th><th>Priority</th></tr>${c.map(x=>`<tr class="row" onclick="V.sel='${x.ref}';render()"><td>${x.ref}</td><td>${esc(x.cat)}</td><td>${esc(x.type)}</td><td>${ST[x.st].n}</td><td>${esc(x.status)}</td><td>${x.pri}</td></tr>`).join('')}</table></div>`}
+function attendance(){const e=api.emp(),w=can(me,'AT:w'),o=['Present','Absent','On Duty','Leave','Half Day'];
+ return`<h2>Attendance – today</h2><div class="card tw"><table><tr><th>ID</th><th>Name</th><th>Designation</th><th>Station</th><th>Status</th></tr>${e.map(x=>`<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${x.des}</td><td>${ST[x.st].n}</td><td>${w&&can(me,'AT:w',sc(x.st))?`<select onchange="run(()=>api.mark('${x.id}',this.value),'Saved with audit entry')">${o.map(s=>`<option ${s===x.att?'selected':''}>${s}</option>`).join('')}</select>`:x.att}</td></tr>`).join('')}</table></div>`}
+function criminal(){const r=api.crim();return`<h2>Criminal records</h2><div class="note" style="margin-bottom:12px">Restricted. Every access is logged. Never shown on the citizen portal.</div><div class="card tw"><table><tr><th>UID</th><th>Name</th><th>Alias</th><th>Legal status</th><th>Case</th></tr>${r.map(x=>`<tr><td>${x.uid}</td><td>${esc(x.name)}</td><td>${esc(x.alias)}</td><td><span class="chip">${x.status}</span></td><td>${x.case}</td></tr>`).join('')}</table></div>`}
+function finance(){const x=api.exp();return`<h2>Station expenditure</h2><div class="card tw"><table><tr><th>Station</th><th>Category</th><th>Amount</th><th>Approval</th></tr>${x.map(e=>`<tr><td>${ST[e.st].n}</td><td>${e.cat}</td><td>${fmt(e.amt)}</td><td>${e.s}</td></tr>`).join('')}</table></div>`}
+function salary(){const e=api.sal();return`<h2>Salaries (this month)</h2><div class="card tw"><table><tr><th>ID</th><th>Name</th><th>Basic</th><th>Allowances (20%)</th><th>Deductions (10%)</th><th>Net</th></tr>${e.map(x=>`<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${fmt(x.sal)}</td><td>${fmt(x.sal*.2)}</td><td>${fmt(x.sal*.1)}</td><td><b>${fmt(x.sal*1.1)}</b></td></tr>`).join('')}</table></div>`}
+function auditV(){return`<h2>Audit log</h2><div class="card tw"><table><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th></tr>${api.auditLog().map(a=>`<tr><td>${a.t}</td><td>${esc(a.u)}</td><td>${a.a==='ACCESS_DENIED'?'<span class="err">'+a.a+'</span>':a.a}</td><td>${esc(a.d)}</td></tr>`).join('')}</table></div>`}
+function test(){const calls=[['Criminal records','crim'],['Salaries','sal'],['Expenditure','exp'],['Audit log','auditLog'],['Complaint PSA-1004 (RS Puram)',"complaint('PSA-1004')"]];
+ return`<h2>Access test</h2><p>Calls the data layer directly, bypassing the menus, to prove the backend refuses what your role cannot do.</p>${calls.map(c=>`<p><button onclick="try{api.${c[1]}();toast('Allowed: ${c[0]}')}catch(e){toast(e.message)}render()">Try: ${c[0]}</button></p>`).join('')}`}
+function police(){const f={dash,complaints,attendance,criminal,finance,salary,audit:auditV,test}[V.view];let body;try{body=f()}catch(e){body=`<h2>Access denied</h2><p class="err">${esc(e.message)}</p>`}
+ return`<div class="layout"><nav class="side"><div class="who"><b style="color:#fff">🛡️ Station Admin</b> ${liveTag()}<br>${esc(me.name)}<br>${esc(me.title)}</div>${policeNav()}<button onclick="theme()">Toggle theme</button><button onclick="logout()">Sign out</button></nav><main>${body}</main></div>`}
+function citizen(){const t=T[V.lang];let b='';
+ if(V.view==='new')b=`<h2>${t.nc}</h2><div class="card"><label>Category</label><select id="cat">${['Theft','Fraud','Cybercrime','Missing persons','Harassment','Domestic violence','Lost property','Traffic','Public disturbance','Other'].map(c=>`<option>${c}</option>`).join('')}</select><label>Nearest police station</label><select id="stn">${Object.entries(ST).map(([i,s])=>`<option value="${i}">${s.n}</option>`).join('')}</select><label>Incident location</label><input id="loc"><label>What happened?</label><textarea id="ds" rows="4"></textarea><label>Photos, videos or documents (demo: file names only)</label><input type="file" multiple><p class="note">This creates a general complaint. Police decide if it needs an FIR.</p><button class="p" onclick="submitC()">Submit complaint</button></div>`;
+ else if(V.view==='track')b=`<h2>${t.tr}</h2><div class="card"><label>Complaint reference</label><input id="rf" placeholder="PSA-1001"><label>Verification code sent to ${me.phone} (demo: 654321)</label><input id="vc" inputmode="numeric"><p><button class="p" onclick="doTrack()">View progress</button></p>${V.msg?`<p class="err">${esc(V.msg)}</p>`:''}
+ ${V.track?`<hr><b>${esc(V.track.ref)}</b> · ${esc(V.track.cat)} <span class="chip">${esc(V.track.type)}</span><p>Status: <b>${esc(V.track.status)}</b></p><ul>${V.track.pub.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div>`;
+ else if(V.csel){b=cdetail()}else{const c=api.mine();b=`<h2>${t.my}</h2>${c.length?`<div class="card tw"><table><tr><th>Ref</th><th>Category</th><th>Status</th></tr>${c.map(x=>`<tr class="row" onclick="V.csel='${esc(x.ref).replace(/'/g,'&#39;')}';render()"><td>${x.ref}</td><td>${esc(x.cat)}</td><td>${esc(x.status)}${x.esc?' ⚑':''}</td></tr>`).join('')}</table></div>`:'<div class="card">No complaints yet. Choose “New complaint” to start.</div>'}`}
+ return`<div class="top"><b>🛡️ ${t.h}</b><span>${liveTag()} <select style="width:auto;color:#000" onchange="V.lang=this.value;render()"><option value="en">English</option><option value="hi" ${V.lang==='hi'?'selected':''}>हिन्दी</option><option value="ta" ${V.lang==='ta'?'selected':''}>தமிழ்</option></select> <button onclick="theme()">Theme</button> <button onclick="logout()">Sign out (${esc(me.name)})</button></span></div>
+ <div class="wrap"><div class="sos"><a href="tel:112">📞 112</a><span>${t.em}</span></div><div class="tabs"><button class="${V.view==='new'?'on':''}" onclick="go('new')">${t.nc}</button><button class="${V.view==='mine'?'on':''}" onclick="go('mine')">${t.my}</button><button class="${V.view==='track'?'on':''}" onclick="go('track')">${t.tr}</button></div>${b}</div>`}
+function submitC(){const d=$('#ds').value.trim(),l=$('#loc').value.trim();if(!d||!l)return toast('Please enter the location and a description.');let r;run(()=>{r=api.file({cat:$('#cat').value,st:+$('#stn').value,loc:l,desc:d});V.view='mine'},'Submitted. Reference number saved in My complaints.')}
+function doTrack(){V.msg='';V.track=null;try{V.track=api.track($('#rf').value.trim().toUpperCase(),$('#vc').value.trim())}catch(e){V.msg=e.message}render()}
+/* Two separate entrances. Neither page mentions, links to or hints at the other. */
+let FORCE=false,taps=0;const portal=()=>(location.hash==='#officer'||FORCE)?'staff':'public';
+function logoTap(){if(++taps>=3){FORCE=!FORCE;taps=0;V.msg='';render()}}
+function signin(){const e0=$('#em').value.trim().toLowerCase(),e=(portal()==='staff'&&e0&&!e0.includes('@'))?e0+'@station.demo':e0,p=$('#pw').value,c=$('#otp')?$('#otp').value:'',staff=portal()==='staff',i=CRED[e],u=USERS[i];
+ if((LOCK[e]||0)>=5){V.msg='Too many attempts. Try again later.';return render()}
+ const bad=()=>{LOCK[e]=(LOCK[e]||0)+1;audit('LOGIN_FAILED',staff?'staff entrance':'public entrance');V.msg='Invalid sign-in details.';render()};
+ if(i===undefined||PW[e]!==p||(u.role==='CITIZEN')===staff)return bad();
+ if(staff&&c!=='123456')return bad();
+ LOCK[e]=0;me=u;V={view:staff?'dash':'mine',sel:null,lang:V.lang,msg:'',track:null,reg:0};audit('LOGIN','');render()}
+function register(){const n=$('#rn').value.trim(),e=$('#em').value.trim().toLowerCase(),m=$('#rm').value.trim(),p=$('#pw').value;
+ if(!n||!/^\S+@\S+\.\S+$/.test(e)||!/^\d{10}$/.test(m)||p.length<8){V.msg='Enter your name, a valid email, a 10-digit mobile number and a password of 8+ characters.';return render()}
+ if(CRED[e]!==undefined){V.msg='Could not create the account with these details.';return render()}
+ USERS.push({id:'c'+USERS.length,name:n,role:'CITIZEN',title:'Citizen',phone:m.slice(0,2)+'•••••'+m.slice(-3)});CRED[e]=USERS.length-1;PW[e]=p;V.msg='Account created. Please sign in.';V.reg=0;render()}
+function publicLogin(){const r=V.reg;return`<div class="cz"><div class="card"><h1><span onclick="logoTap()" style="cursor:default">🛡️</span> Citizen Services</h1><p style="color:var(--mute);margin-top:0">Report an issue and follow its progress.</p><div class="sos" style="padding:8px 12px;margin-bottom:6px"><a href="tel:112" style="font-size:18px">📞 112</a><span style="font-size:13px">Emergency? Call now.</span></div>
+ ${r?`<label>Full name</label><input id="rn" autocomplete="name"><label>Mobile number</label><input id="rm" inputmode="numeric" maxlength="10">`:''}<label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password">
+ <p class="${V.msg.startsWith('Account')?'ok':'err'}">${esc(V.msg)}</p><button class="p" style="width:100%" onclick="${r?'register()':'signin()'}">${r?'Create account':'Sign in'}</button>
+ <p style="text-align:center"><button style="border:0;background:none;color:var(--accent)" onclick="V.reg=${r?0:1};V.msg='';render()">${r?'I already have an account':'Create a new account'}</button></p></div></div>`}
+const DEMO=[['State admin','state'],['District admin','district'],['SHO','sho'],['Constable','constable'],['Finance','finance']];
+function fillOf(k){$('#em').value=k;$('#pw').value='demo123';$('#otp').value='123456';$('#em').focus()}
+function staffLogin(){return`<div class="of"><div class="box"><h1>Station Administration</h1><label>Official ID</label><input id="em" autocomplete="username" placeholder="e.g. sho"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><label>Two-factor code</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><p class="err">${esc(V.msg)}</p><button class="p" style="width:100%" onclick="signin()">Sign in</button><p style="font-size:12px;color:#9aa9c2;margin:14px 0 6px">Demo accounts, tap to fill:</p><div style="display:flex;gap:6px;flex-wrap:wrap">${DEMO.map(d=>`<button style="font-size:12px;background:#0a1220;color:#e6ecf7;border-color:#2a3b5a" onclick="fillOf('${d[1]}')">${d[0]}</button>`).join('')}</div></div></div>`}
+function staffLoginOld(){return`<div class="of"><div class="box"><h1>Station Administration</h1><label>Official email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><label>Two-factor code</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+ <p class="err">${esc(V.msg)}</p><button class="p" style="width:100%" onclick="signin()">Sign in</button><p style="font-size:12px;color:#9aa9c2">Authorised personnel only. Access is logged.</p></div></div>`}
+function render(){const s=portal()==='staff';if(me&&(me.role!=='CITIZEN')!==s){audit('SESSION_ENDED','entrance changed');me=null;V.msg=''}
+ $('#app').innerHTML=!me?(s?staffLogin():publicLogin()):me.role==='CITIZEN'?citizen():police()}
+/* ===== v3: real-time shared records, two-way decisions ===== */
+let dbx=null,dirty=false;const LIVE={on:false};
+const now=()=>Date.now(),kid=()=>String(now())+Math.random().toString(36).slice(2,4);
+const ent=(m,by)=>({[kid()]:{m,by,at:now()}});
+const fe=v=>v.m+' ('+v.by+', '+new Date(v.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+')';
+const arr=o=>Object.entries(o||{}).sort((a,b)=>a[0]<b[0]?-1:1).map(e=>fe(e[1]));
+const norm=d=>({...d,pub:Array.isArray(d.pub)?d.pub:arr(d.pub),notes:Array.isArray(d.notes)?d.notes:arr(d.notes)});
+const liveTag=()=>LIVE.on?'<span style="color:#5fd08f;font-size:12px">● Live</span>':'<span style="font-size:12px;opacity:.7">○ Offline</span>';
+function wr(col,id,p){if(dbx)dbx.doc(col+'/'+id).update(p).catch(()=>toast('Cloud save failed. This change is only in this session; check the database connection.'))}
+function audit(a,d){const e={t:new Date().toLocaleTimeString(),u:me?me.name:'anon',a,d:d||'',at:now()};DB.audit.unshift(e);if(dbx)dbx.doc('audit/'+kid()).set(e).catch(()=>{})}
+function chg(c,set,pub,by,note){Object.assign(c,set);const p={...set,updatedAt:now()};
+ if(pub){const e={m:pub,by,at:now()};c.pub.push(fe(e));p.pub={[kid()]:e}}
+ if(note){const e={m:note,by,at:now()};c.notes.push(fe(e));p.notes={[kid()]:e}}
+ wr('complaints',c.ref,p)}
+const OPEN=c=>!['Resolved','Closed'].includes(c.status),EDITABLE=c=>['Submitted','Under Review'].includes(c.status);
+function canTransfer(c,to){if(to===c.st||!ST[to])return false;if(!can(me,'C:t',sc(c.st)))return false;return ST[to].d===ST[c.st].d||SCOPE[me.role]==='state'||SCOPE[me.role]==='global'}
+Object.assign(api,{
+ complaint(ref){const c=DB.C.find(x=>x.ref===ref);if(!c)throw new Error('404');need('C:r',c.st);return c},
+ setStatus(ref,s){const c=api.complaint(ref);need('C:w',c.st);if(!STATUS.includes(s))throw new Error('Unknown status.');if(c.status===s)return;if(['Resolved','Closed'].includes(c.status)&&!['Under Review','Assigned'].includes(s))throw new Error('Reopen a resolved or closed complaint before applying another status.');if(s==='Registered')need('F:r',c.st);const w=c.status;chg(c,{status:s},'Status: '+s,'Police');audit('STATUS',ref+' '+w+' → '+s)},
+ setPri(ref,p){const c=api.complaint(ref);need('C:w',c.st);if(!['Low','Medium','High','Critical'].includes(p))throw new Error('Unknown priority.');chg(c,{pri:p},null,'Police','Priority → '+p);audit('PRIORITY',ref+' → '+p)},
+ assign(ref,id){const c=api.complaint(ref);need('C:w',c.st);const e=DB.EMP.find(x=>x.id===id);if(!e||e.st!==c.st)throw new Error('Choose an officer from this station.');chg(c,{assignee:e.name,status:['Submitted','Under Review','Acknowledged'].includes(c.status)?'Assigned':c.status},'Assigned to '+e.name,'Police');audit('ASSIGN',ref+' → '+e.name)},
+ note(ref,t,pub){const c=api.complaint(ref);need('C:w',c.st);t=String(t||'').trim();if(!t)throw new Error('Write something first.');if(pub)chg(c,{},t,'Police');else chg(c,{},null,'Police',t);audit(pub?'PUBLIC_UPDATE':'INTERNAL_NOTE',ref)},
+ fir(ref){const c=api.complaint(ref);need('F:r',c.st);if(c.type==='FIR')throw new Error('Already an FIR.');chg(c,{type:'FIR',status:'Registered'},'FIR registered','Police');audit('FIR_REGISTERED',ref)},
+ transfer(ref,to){const c=api.complaint(ref);if(!canTransfer(c,to)){audit('ACCESS_DENIED','C:t '+ref+' → '+(ST[to]?ST[to].n:'?'));throw new Error('403 Forbidden – you cannot transfer this case there.')}const f=c.st;chg(c,{st:to,assignee:null},'Transferred to '+ST[to].n,'Police');audit('TRANSFER',ref+' '+ST[f].n+' → '+ST[to].n)},
+ clearEsc(ref){const c=api.complaint(ref);need('C:t',c.st);chg(c,{esc:false},'Escalation reviewed by a senior officer','Police');audit('ESCALATION_REVIEWED',ref)},
+ mark(id,s){const e=DB.EMP.find(x=>x.id===id);if(!e)throw new Error('404');need('AT:w',e.st);if(!['Present','Absent','On Duty','Leave','Half Day'].includes(s))throw new Error('Unknown status.');e.att=s;wr('employees',id,{att:s});audit('ATTENDANCE',e.name+' = '+s)},
+ myOne(ref){const c=DB.C.find(x=>x.ref===ref&&x.owner===me.id);if(!c){audit('CITIZEN_DENIED',ref);throw new Error('Complaint not found on your account.')}return c},
+ cEdit(ref,desc,loc){const c=api.myOne(ref);if(!EDITABLE(c))throw new Error('This complaint is now being handled, so details are locked. Send a message instead.');desc=String(desc).trim();loc=String(loc).trim();if(!desc||!loc)throw new Error('Location and description are required.');chg(c,{desc,loc},'Complainant updated the details','Citizen');audit('CITIZEN_EDIT',ref)},
+ cMsg(ref,t){const c=api.myOne(ref);if(c.status==='Closed')throw new Error('Reopen the complaint to send a message.');t=String(t||'').trim();if(!t)throw new Error('Write a message first.');chg(c,{},'Citizen message: '+t,'Citizen');audit('CITIZEN_MESSAGE',ref)},
+ cWithdraw(ref){const c=api.myOne(ref);if(!OPEN(c))throw new Error('Already closed. You can reopen it instead.');if(c.type==='FIR')throw new Error('An FIR cannot be withdrawn online. Please contact the station.');chg(c,{status:'Closed',withdrawn:true},'Complainant withdrew the complaint','Citizen');audit('CITIZEN_WITHDREW',ref)},
+ cReopen(ref,why){const c=api.myOne(ref);if(OPEN(c))throw new Error('Only resolved or closed complaints can be reopened.');why=String(why||'').trim();if(!why)throw new Error('Please say why you are reopening.');chg(c,{status:'Under Review',withdrawn:false,reopened:(c.reopened||0)+1},'Complaint reopened by complainant','Citizen','Reopen reason: '+why);audit('CITIZEN_REOPENED',ref)},
+ cRate(ref,n){const c=api.myOne(ref);if(c.status!=='Resolved')throw new Error('Feedback opens once the complaint is resolved.');n=+n;if(!(n>=1&&n<=5))throw new Error('Choose 1 to 5.');chg(c,{rating:n},null,'Citizen','Feedback: '+n+'/5');audit('FEEDBACK',ref+' '+n)},
+ cEscalate(ref){const c=api.myOne(ref);if(!OPEN(c))throw new Error('Only open complaints can be escalated.');if(c.esc)throw new Error('Already escalated.');chg(c,{esc:true},'Escalated to a senior officer','Citizen');audit('CITIZEN_ESCALATED',ref)},
+ file(f){const d=String(f.desc||'').trim(),l=String(f.loc||'').trim();if(!d||!l)throw new Error('Please enter the location and a description.');if(!ST[f.st])throw new Error('Choose a police station.');if(!['Theft','Fraud','Cybercrime','Missing persons','Harassment','Domestic violence','Lost property','Traffic','Public disturbance','Other'].includes(f.cat))throw new Error('Choose a valid complaint category.');
+  const dup=DB.C.find(c=>c.owner===me.id&&c.cat===f.cat&&c.st===f.st&&OPEN(c)),ref='PSA-'+now().toString(36).toUpperCase().slice(-6)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const doc={ref,owner:me.id,cat:f.cat,st:f.st,type:'General complaint',status:'Submitted',pri:'Medium',loc:l,desc:d,esc:false,createdAt:now(),updatedAt:now(),pub:ent('Complaint received','System'),notes:dup?ent('Possible duplicate of '+dup.ref,'System'):{}};
+  DB.C.push(norm(doc));if(dbx)dbx.doc('complaints/'+ref).set(doc).catch(()=>toast('Saved on this device only.'));audit('CITIZEN_FILED',ref);return ref}});
+function viewC(r){V.sel=r;audit('VIEW_COMPLAINT',r);render()}
+function go(v){if(me&&me.role!=='CITIZEN'&&(v==='criminal'&&can(me,'CR:r')||v==='salary'&&can(me,'SAL:r')))audit('VIEW_'+v.toUpperCase(),'');V.view=v;V.sel=null;V.csel=null;V.msg='';V.track=null;render()}
+function refresh(){if(!me)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))dirty=true;else render()}
+addEventListener('focusout',()=>{if(dirty)setTimeout(()=>{const a=document.activeElement;if(dirty&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){dirty=false;render()}},700)});
+function sub(db){
+ db.collection('complaints').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const old=Object.fromEntries(DB.C.map(c=>[c.ref,c])),remote=s.docs.map(d=>norm(d.data())),remoteRefs=new Set(remote.map(c=>c.ref)),nu=[...DB.C.filter(c=>!remoteRefs.has(c.ref)),...remote];
+  if(me)nu.forEach(c=>{const o=old[c.ref];if(me.role==='CITIZEN'){if(c.owner===me.id&&o&&o.status!==c.status)toast(c.ref+' is now: '+c.status)}else if(can(me,'C:r',sc(c.st))){if(!o&&LIVE.on)toast('New complaint '+c.ref+' ('+c.cat+')');else if(o&&!o.esc&&c.esc)toast(c.ref+' was escalated');else if(o&&o.pub.length<c.pub.length&&/Citizen/.test(c.pub[c.pub.length-1]))toast('Citizen update on '+c.ref)}});
+  DB.C=nu;LIVE.on=true;refresh()},()=>{LIVE.on=false;refresh()});
+ db.collection('employees').onSnapshot(s=>{if(s.docs.length){DB.EMP=s.docs.map(d=>d.data()).sort((a,b)=>a.id<b.id?-1:1);refresh()}},()=>{LIVE.on=false;refresh()});
+ db.collection('audit').orderBy('at','desc').limit(80).onSnapshot(s=>{DB.audit=s.docs.map(d=>d.data());if(V.view==='audit')refresh()},()=>{})}
+function complaints(){if(V.sel){let c;try{c=api.complaint(V.sel)}catch(e){V.sel=null;return complaints()}
+ const w=can(me,'C:w',sc(c.st)),f=can(me,'F:r',sc(c.st)),t=can(me,'C:t',sc(c.st)),dests=Object.keys(ST).filter(i=>canTransfer(c,+i)),team=DB.EMP.filter(e=>e.st===c.st);
+ return`<button onclick="V.sel=null;render()">← Back</button><h2 style="margin-top:12px">${c.ref} <span class="chip">${esc(c.type)}</span>${c.esc?' <span class="chip err">Escalated</span>':''}${c.reopened?' <span class="chip">Reopened</span>':''}</h2><div class="grid2"><div class="card"><p><b>${esc(c.cat)}</b> · ${esc(ST[c.st].n)}${c.assignee?' · Assigned: '+esc(c.assignee):''}</p><p>${esc(c.desc)}</p><p style="color:var(--mute)">Location: ${esc(c.loc)}${c.rating?' · Citizen rating: '+c.rating+'/5':''}</p><p>Status: <b>${esc(c.status)}</b></p>
+ ${w?`<label>Status (you can change it back at any time)</label><select onchange="run(()=>api.setStatus('${c.ref}',this.value),'Status updated')">${STATUS.map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select><label>Priority</label><select onchange="run(()=>api.setPri('${c.ref}',this.value),'Priority updated')">${['Low','Medium','High','Critical'].map(s=>`<option ${s===c.pri?'selected':''}>${s}</option>`).join('')}</select><label>Assign investigating officer</label><select onchange="run(()=>api.assign('${c.ref}',this.value),'Officer assigned')"><option value="">Choose…</option>${team.map(e=>`<option value="${e.id}">${esc(e.name)} – ${esc(e.des)}</option>`).join('')}</select>`:'<p class="note">Read-only for your role.</p>'}
+ ${f&&c.type!=='FIR'?`<p><button class="d" onclick="if(confirm('Register this as an FIR? This is a legal action.'))run(()=>api.fir('${c.ref}'),'FIR registered')">Register as FIR</button></p>`:''}
+ ${t&&c.esc?`<p><button onclick="run(()=>api.clearEsc('${c.ref}'),'Escalation marked as reviewed')">Mark escalation reviewed</button></p>`:''}
+ ${t&&dests.length?`<label>Transfer to station</label><select id="tr"><option value="">Choose…</option>${dests.map(i=>`<option value="${i}">${ST[i].n}</option>`).join('')}</select><p><button onclick="if($('#tr').value&&confirm('Transfer case?')){run(()=>api.transfer('${c.ref}',+$('#tr').value),'Case transferred');V.sel=null;render()}">Transfer</button></p>`:''}</div>
+ <div class="card"><b>Public timeline (the complainant sees this)</b><ul>${c.pub.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><b>Internal notes (police only)</b><ul>${c.notes.map(p=>`<li>${esc(p)}</li>`).join('')||'<li style="color:var(--mute)">None</li>'}</ul>
+ ${w?`<input id="nt" placeholder="Write a note"><p><button onclick="run(()=>api.note('${c.ref}',$('#nt').value,false),'Note added')">Add internal note</button> <button onclick="run(()=>api.note('${c.ref}',$('#nt').value,true),'Published to complainant')">Publish to complainant</button></p>`:''}</div></div>`}
+ const q=(V.q||'').toLowerCase(),fs=V.fs||'',c=api.complaints().filter(x=>(!fs||x.status===fs)&&(!q||(x.ref+x.cat+x.desc+x.loc).toLowerCase().includes(q))).sort((a,b)=>(b.esc?1:0)-(a.esc?1:0)||(b.updatedAt||0)-(a.updatedAt||0));
+ return`<h2>Complaints ${liveTag()}</h2><div class="grid2" style="margin-bottom:10px"><input placeholder="Search reference, category, place…" value="${esc(V.q||'')}" onchange="V.q=this.value;render()"><select onchange="V.fs=this.value;render()"><option value="">All statuses</option>${STATUS.map(s=>`<option ${s===fs?'selected':''}>${s}</option>`).join('')}</select></div><div class="card tw"><table><tr><th>Ref</th><th>Category</th><th>Type</th><th>Station</th><th>Status</th><th>Priority</th></tr>${c.map(x=>`<tr class="row" onclick="viewC('${esc(x.ref).replace(/'/g,'&#39;')}')"><td>${esc(x.ref)}${x.esc?' ⚑':''}</td><td>${esc(x.cat)}</td><td>${esc(x.type)}</td><td>${ST[x.st].n}</td><td>${esc(x.status)}</td><td>${x.pri}</td></tr>`).join('')||'<tr><td colspan="6" style="color:var(--mute)">No complaints match.</td></tr>'}</table></div>`}
+function cdetail(){let c;try{c=api.myOne(V.csel)}catch(e){V.csel=null;return'<div class="card err">Complaint not found.</div>'}
+ const op=OPEN(c);return`<button onclick="V.csel=null;render()">← Back</button><h2 style="margin-top:12px">${c.ref} <span class="chip">${esc(c.type)}</span></h2><div class="grid2"><div class="card"><p><b>${esc(c.cat)}</b> · ${esc(ST[c.st].n)}</p><p>Status: <b>${esc(c.status)}</b>${c.esc?' <span class="chip">Escalated</span>':''}</p>
+ ${EDITABLE(c)?`<label>Location</label><input id="el" value="${esc(c.loc)}"><label>Description</label><textarea id="ed" rows="3">${esc(c.desc)}</textarea><p><button onclick="run(()=>api.cEdit('${c.ref}',$('#ed').value,$('#el').value),'Details updated')">Save changes</button></p>`:`<p>${esc(c.desc)}</p><p style="color:var(--mute)">Details are locked while the complaint is being handled.</p>`}
+ ${op?`<p><button class="d" onclick="if(confirm('Withdraw this complaint?'))run(()=>api.cWithdraw('${c.ref}'),'Complaint withdrawn')">Withdraw</button> ${c.esc?'':`<button onclick="run(()=>api.cEscalate('${c.ref}'),'Escalated to a senior officer')">Escalate</button>`}</p>`:`<label>Why do you want to reopen it?</label><input id="rw"><p><button onclick="run(()=>api.cReopen('${c.ref}',$('#rw').value),'Complaint reopened')">Reopen complaint</button></p>`}
+ ${c.status==='Resolved'?`<label>How was your experience?${c.rating?' (you gave '+c.rating+'/5; you can change it)':''}</label><select onchange="run(()=>api.cRate('${c.ref}',this.value),'Thanks for your feedback')"><option value="">Choose…</option>${[5,4,3,2,1].map(n=>`<option value="${n}">${n} / 5</option>`).join('')}</select>`:''}</div>
+ <div class="card"><b>Progress</b><ul>${c.pub.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${c.status!=='Closed'?`<input id="cm" placeholder="Send a message to the station"><p><button onclick="run(()=>api.cMsg('${c.ref}',$('#cm').value),'Message sent')">Send</button></p>`:''}</div></div>`}
+function render(){const st=portal()==='staff';if(me&&(me.role!=='CITIZEN')!==st){const w=me;me=null;V.msg='';audit('SESSION_ENDED','entrance changed for '+w.name)}
+ $('#app').innerHTML=!me?(st?staffLogin():publicLogin()):me.role==='CITIZEN'?citizen():police()}
+addEventListener('hashchange',()=>{V.msg='';render()});
+function cfDb(){const call=b=>fetch('/api/op',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()});
+ return{doc:p=>({set:(d,o)=>call({op:o&&o.merge?'update':'set',path:p,data:d}),update:d=>call({op:'update',path:p,data:d})}),
+ collection:c=>{const q={},o={orderBy:(f,d)=>{q.ob=[f,d];return o},limit:n=>{q.l=n;return o},
+  onSnapshot:(cb,eb)=>{let stop=false,last=null;const url='/api/col/'+c+'?'+(q.ob?'ob='+q.ob[0]+'&dir='+q.ob[1]+'&':'')+(q.l?'l='+q.l:'');
+   const tick=async()=>{if(stop)return;try{const r=await fetch(url);if(!r.ok)throw new Error('http '+r.status);const t=await r.text();if(t!==last){last=t;cb({docs:JSON.parse(t).map(x=>({data:()=>x})),metadata:{fromCache:false}})}}catch(e){last=null;if(eb)eb(e)}setTimeout(tick,window.__POLL||2000)};tick();return()=>{stop=true}}};return o}}}
+(async()=>{try{let db=null;if(window.claude&&claude.use)db=await claude.use('db');if(!db&&/^https?:$/.test(location.protocol))db=cfDb();if(db){dbx=db;sub(db)}}catch(e){}})();
+render();
+
+</script>
+</body>
+</html>
